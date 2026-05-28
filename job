@@ -1,0 +1,13 @@
+#!/bin/bash
+# Raccourci pour lancer Claude Code avec le skill /job
+# Usage :
+#   ./job                          → ouvre Claude en mode interactif
+#   ./job "scan Nice cette semaine" → envoie directement la demande
+
+cd "$(dirname "$0")"
+
+if [ -z "$1" ]; then
+    claude --skill job
+else
+    claude -p "/job $*"
+fi

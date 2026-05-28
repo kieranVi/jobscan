@@ -1,0 +1,151 @@
+# ── Profil cible ──────────────────────────────────────────────────
+# ── Profil (utilise pour les lettres de motivation) ──────────────
+profil:
+  nom: "Jean Dupont"
+  email: "jean.dupont@email.com"
+  telephone: "+33 6 12 34 56 78"
+  linkedin: "linkedin.com/in/jean-dupont"
+  localisation: "Paris, 75000"
+
+# ── Titres de postes recherches (au moins 1 doit matcher) ────────
+titres_cibles:
+  - "Chef de projet"
+  - "Charge de projet"
+  - "Project Manager"
+  - "Project Coordinator"
+  - "Coordinateur de projet"
+  - "Junior Project Manager"
+  - "Associate Project Manager"
+  - "PMO"
+  - "Business Analyst"
+  - "Assistant chef de projet"
+
+# ── Mots-cles de competences (pour scoring) ──────────────────────
+competences:
+  fortes:  # +3 points si present dans l'offre
+    - "gestion de projet"
+    - "project management"
+    - "pilotage"
+    - "coordination"
+    - "budget"
+    - "planification"
+    - "parties prenantes"
+    - "stakeholders"
+  moyennes:  # +2 points
+    - "agile"
+    - "scrum"
+    - "PMO"
+    - "KPI"
+    - "reporting"
+    - "tableau de bord"
+    - "dashboard"
+  bonus:  # +1 point
+    - "anglais"
+    - "english"
+    - "international"
+    - "innovation"
+    - "transformation"
+
+# ── Titres exclus ────────────────────────────────────────────────
+exclusions:
+  - "Director"
+  - "VP"
+  - "Chief"
+  - "Head of"
+  - "Senior Staff"
+  - "Principal"
+  - "10+ ans"
+  - "15+ ans"
+  - "10+ years"
+
+# ── Localisations cibles (pour scoring) ──────────────────────────
+localisations:
+  prioritaires:  # +5 points
+    - "Paris"
+    - "Ile-de-France"
+    - "75"
+    - "92"
+  acceptees:  # +3 points
+    - "Lyon"
+    - "Remote"
+    - "Teletravail"
+    - "Hybride"
+  tolerees:  # +1 point
+    - "France"
+    - "Europe"
+
+# ── Sources de scraping ──────────────────────────────────────────
+sources:
+  # APIs directes (zero scraping, JSON direct, tres fiable)
+  apis:
+    # ── Greenhouse ──
+    - nom: "Datadog"
+      type: "greenhouse"
+      url: "https://boards-api.greenhouse.io/v1/boards/datadog/jobs"
+      enabled: true
+    - nom: "Doctolib"
+      type: "greenhouse"
+      url: "https://boards-api.greenhouse.io/v1/boards/doctolib/jobs"
+      enabled: true
+
+    # ── Ashby ──
+    - nom: "Notion"
+      type: "ashby"
+      url: "https://api.ashbyhq.com/posting-api/job-board/notion"
+      enabled: true
+    - nom: "Linear"
+      type: "ashby"
+      url: "https://api.ashbyhq.com/posting-api/job-board/linear"
+      enabled: true
+
+    # ── Lever ──
+    - nom: "Qonto"
+      type: "lever"
+      url: "https://api.lever.co/v0/postings/qonto"
+      enabled: true
+
+  # Recherches Google avec site: (scraping leger)
+  recherches:
+    - nom: "LinkedIn - Chef de projet Paris"
+      query: 'site:linkedin.com/jobs "chef de projet" Paris'
+      enabled: true
+    - nom: "LinkedIn - Project Manager Paris"
+      query: 'site:linkedin.com/jobs "Project Manager" Paris junior OR associate'
+      enabled: true
+    - nom: "Indeed - Chef de projet Paris"
+      query: 'site:indeed.fr "chef de projet" Paris'
+      enabled: true
+    - nom: "WTTJ - Chef de projet Paris"
+      query: 'site:welcometothejungle.com "chef de projet" OR "project manager" Paris'
+      enabled: true
+
+# ── Sites d'emploi directs (scraping sans Google) ────────────────
+  sites_directs:
+    wttj:
+      enabled: true
+    france_travail:
+      enabled: true
+      departement: "75"    # Code departement (75=Paris, 06=Alpes-Maritimes)
+    indeed_fr:
+      enabled: true
+    apec:
+      enabled: true
+    adzuna:
+      enabled: true        # Gratuit avec cle API (250 req/mois), scraping sinon
+
+# ── Parametres ───────────────────────────────────────────────────
+parametres:
+  score_minimum: 5        # Score min pour apparaitre dans les resultats
+  max_resultats: 30       # Max offres par recherche Google
+  timeout_seconds: 15     # Timeout par requete HTTP
+  delai_entre_requetes: 2 # Secondes entre chaque requete (anti-ban)
+
+  # ── Cles API (optionnelles — ameliorent les resultats) ──
+  # SerpAPI : https://serpapi.com (100 requetes/mois gratuites)
+  serpapi_key: ""
+  # Adzuna : https://developer.adzuna.com (250 requetes/mois gratuites)
+  adzuna_app_id: ""
+  adzuna_api_key: ""
+  # France Travail : https://francetravail.io/data/api (gratuit)
+  france_travail_client_id: ""
+  france_travail_client_secret: ""
